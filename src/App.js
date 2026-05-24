@@ -2,9 +2,40 @@ import { useState } from 'react';
 import './index.css'
 
 const messages = {
-  1: 'Step 1: Do this',
-  2: 'Step 2: Do that',
-  3: 'Step 3: Do something else'
+  1: ' Do this',
+  2: ' Do that',
+  3: ' Do something else'
+}
+
+
+function Button({ onClick, children , textColor , bgColor }) {
+  const style = { backgroundColor: bgColor , color:textColor };
+  return (
+    <button className='prev' style={style} onClick={onClick}>
+      {children}
+    </button>
+  )
+}
+
+
+function Step({ number, children }) {
+ return (<div className='message'>
+  <h2>
+    Step {number} of 3
+  </h2>
+   {children}
+</div>)
+}
+
+
+function Steps({ step }) {
+  return (
+    <div className=' numbers'>
+      <div className={`${step >= 1 ? 'active' : ''}`}>1</div>
+      <div className={`${step >= 2 ? 'active' : ''}`}>2</div>
+      <div className={`${step >= 3 ? 'active' : ''}`}>3</div>
+    </div>
+  )
 }
 
 
@@ -29,24 +60,49 @@ function App() {
   
   return (
     <div className='app'>
-      <button className='close' onClick={() => setIsOpen((prev) => !prev)}>
+      <Button
+        textColor="#fff"
+        bgColor="#7950f2"
+
+        onClick={() => setIsOpen((prev) => !prev)}
+      >
         {isOpen ? '×' : '📂'}
-      </button>
+      </Button>
     
 {    isOpen &&
     <div className='steps'>App
     
-    <div className=' numbers'>
-      <div className={`${step >= 1 ? 'active' : ''}`}>1</div>
-      <div className={`${step >= 2 ? 'active' : ''}`}>2</div>
-      <div className={`${step >= 3 ? 'active' : ''}`}>3</div>
-    </div>
+    <Steps step={step}/>
     
-    <p className='message'>Step {step} of 3 : {messages[step]}</p>
 
+    <Step number={step} >
+      {messages[step]}
+    </Step>
     <div className='buttons'>
-      <button className='prev' style={ style} onClick={handlePrevious}>Previous</button>
-      <button className='next' style={style}  onClick={handleNext} >Next</button>
+      <Button
+        textColor="#fff"
+        bgColor="#7950f2"
+        onClick={handlePrevious}
+      >
+        <span >
+        Previous
+        👈️
+        </span>
+      </Button>
+       
+
+      
+      <Button
+        textColor="#fff"
+        bgColor="#7950f2"
+        
+        onClick={handleNext}
+      >
+        <span role="img" aria-label="next">
+          Next
+          👉️
+        </span>
+      </Button>
     </div>
     </div>
 }
